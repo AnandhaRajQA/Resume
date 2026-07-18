@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anandha Raj — Software Test Engineer</title>
+<meta name="description" content="Anandha Raj — Software Test Engineer. Manual, functional, API and regression testing across healthcare, e-commerce and enterprise domains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F6F5;
+    --bg-alt:#EAF1EE;
+    --panel:#FFFFFF;
+    --ink:#182524;
+    --ink-soft:#5E706D;
+    --ink-faint:#93A29E;
+    --line:#DCE6E3;
+    --line-strong:#C3D2CD;
+    --teal:#1F6F5C;
+    --teal-soft:#E3F0EC;
+    --teal-dark:#123F35;
+    --amber:#B8912A;
+    --amber-soft:#FBF3DC;
+    --rose:#A1443B;
+    --serif:'Lora', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal); color:#fff;}
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+  img,svg{display:block; max-width:100%;}
+
+  .rail{max-width:1040px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:var(--sans); font-size:11.5px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--teal);
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:''; width:16px; height:1px; background:var(--teal);}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,246,245,.94); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:1040px; margin:0 auto; padding:18px 32px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{font-family:var(--serif); font-weight:700; font-size:17px; color:var(--ink);}
+  .brand span{color:var(--teal);}
+  nav ul{list-style:none; display:flex; gap:30px;}
+  nav a{font-size:13px; font-weight:500; color:var(--ink-soft); letter-spacing:.02em;}
+  nav a:hover{color:var(--teal);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line-strong); border-radius:6px; padding:8px 12px; font-size:13px; color:var(--ink);}
+  @media (max-width:760px){
+    nav ul{display:none;}
+    .nav-toggle{display:inline-block;}
+    nav.open ul{display:flex; flex-direction:column; gap:0; position:absolute; top:60px; left:0; right:0; background:var(--panel); border-bottom:1px solid var(--line); padding:6px 32px 16px;}
+    nav.open ul li{padding:12px 0; border-bottom:1px dashed var(--line);}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 40px; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1fr 340px; gap:56px; align-items:center;}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+
+  .hero-name{
+    font-family:var(--serif); font-weight:700; font-size:clamp(34px,5vw,52px);
+    line-height:1.08; letter-spacing:-0.01em; margin:16px 0 14px;
+  }
+  .hero-role{font-family:var(--serif); font-style:italic; color:var(--teal); font-size:19px; margin-bottom:18px;}
+  .hero-sub{color:var(--ink-soft); font-size:15.5px; max-width:520px;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:26px; font-size:13px; color:var(--ink-soft);}
+  .hero-meta a{color:var(--ink-soft);}
+  .hero-meta a:hover{color:var(--teal);}
+  .hero-meta span, .hero-meta a{display:inline-flex; align-items:center; gap:7px;}
+  .hero-meta .k{color:var(--ink-faint); margin-right:4px;}
+  .meta-icon{flex:none; color:var(--teal);}
+
+  .stats-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:22px 22px 18px; box-shadow:0 24px 50px -30px rgba(18,63,53,.35);
+    position:relative; z-index:2;
+  }
+  .stats-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  .stats-head .label{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); font-weight:600;}
+  .status-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--sans); font-size:11px; font-weight:700;
+    color:var(--teal); border:1px solid var(--teal); border-radius:999px;
+    padding:5px 11px; background:var(--teal-soft);
+  }
+  .status-pill .blip{width:7px; height:7px; border-radius:50%; background:var(--teal); animation:blip 1.6s ease-in-out infinite;}
+  @keyframes blip{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.4; transform:scale(.7);}}
+
+  .checklist{display:flex; flex-direction:column; gap:9px; margin-bottom:16px;}
+  .cl-item{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft);}
+  .cl-box{
+    flex:none; width:17px; height:17px; border-radius:5px; border:1.5px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center; background:#fff;
+  }
+  .cl-box svg{width:11px; height:11px; opacity:0; transform:scale(.5); transition:opacity .25s, transform .25s;}
+  .cl-item.checked .cl-box{background:var(--teal); border-color:var(--teal);}
+  .cl-item.checked .cl-box svg{opacity:1; transform:scale(1);}
+  .cl-item.checked span.cl-text{color:var(--ink); text-decoration:line-through; text-decoration-color:var(--line-strong);}
+
+  .stats-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:4px;}
+  .stat-box{border-top:1px solid var(--line); padding-top:10px;}
+  .stat-box .n{font-family:var(--serif); font-weight:700; font-size:22px; color:var(--teal-dark);}
+  .stat-box .l{font-size:11px; color:var(--ink-soft); margin-top:2px;}
+
+  /* ---------- floating QC stickers ---------- */
+  .sticker{
+    position:absolute; z-index:1; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(18,63,53,.12));
+  }
+  .sticker svg{display:block;}
+  .sticker.s1{top:6%; left:2%; width:52px; animation:float-a 7s ease-in-out infinite;}
+  .sticker.s2{top:62%; left:6%; width:40px; animation:float-b 6s ease-in-out infinite .4s;}
+  .sticker.s3{top:2%; right:4%; width:44px; animation:float-c 8s ease-in-out infinite .2s;}
+  .sticker.s4{bottom:4%; right:2%; width:56px; animation:float-a 6.5s ease-in-out infinite .6s;}
+  @keyframes float-a{0%,100%{transform:translateY(0) rotate(-6deg);} 50%{transform:translateY(-14px) rotate(4deg);}}
+  @keyframes float-b{0%,100%{transform:translateY(0) rotate(8deg);} 50%{transform:translateY(12px) rotate(-5deg);}}
+  @keyframes float-c{0%,100%{transform:translateY(0) rotate(-4deg) scale(1);} 50%{transform:translateY(-10px) rotate(6deg) scale(1.05);}}
+  @media (max-width:860px){ .sticker{display:none;} }
+
+  /* ---------- section shell ---------- */
+  section{padding:70px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .section-title{
+    font-family:var(--serif); font-weight:700; font-size:30px; margin:12px 0 10px; letter-spacing:-0.01em;
+  }
+  .section-desc{color:var(--ink-soft); font-size:14.5px; max-width:600px; margin-bottom:36px;}
+
+  /* ---------- chart entries (experience) ---------- */
+  .chart-entry{
+    background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--teal);
+    border-radius:10px; padding:26px 28px; margin-bottom:20px;
+    box-shadow:0 14px 34px -28px rgba(18,63,53,.35);
+  }
+  .entry-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:4px;}
+  .entry-role{font-family:var(--serif); font-weight:700; font-size:19px;}
+  .entry-co{color:var(--teal); font-weight:600; font-size:14.5px;}
+  .entry-co-link{display:inline-flex; align-items:center; gap:8px; color:var(--teal); font-weight:600; font-size:14.5px;}
+  .entry-co-link:hover{text-decoration:none; color:var(--teal-dark);}
+  .co-logo{
+    width:36px; height:36px; border-radius:8px; object-fit:contain;
+    border:1px solid var(--line); background:#fff; flex:none; padding:3px;
+  }
+  .entry-co-link .ext{opacity:0; transition:opacity .15s; font-size:11px;}
+  .entry-co-link:hover .ext{opacity:1;}
+  .entry-time{font-size:12px; color:var(--ink-faint); font-weight:600; letter-spacing:.03em; white-space:nowrap; padding-top:3px;}
+  .entry-notes{margin-top:14px; display:flex; flex-direction:column; gap:9px;}
+  .note{display:flex; gap:10px; font-size:14.5px; align-items:flex-start;}
+  .note::before{content:'✓'; flex:none; color:var(--teal); font-weight:700; font-size:13px; margin-top:3px;}
+  .note.hidden{display:none;}
+  .toggle-btn{
+    margin-top:16px; font-size:12.5px; font-weight:600; color:var(--teal);
+    background:var(--teal-soft); border:1px solid var(--line-strong); border-radius:7px;
+    padding:8px 14px; cursor:pointer;
+  }
+  .toggle-btn:hover{background:var(--teal); color:#fff; border-color:var(--teal);}
+
+  /* ---------- case files (projects) ---------- */
+  .divider-note{
+    font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);
+    margin:34px 0 18px; padding-bottom:8px; border-bottom:1px dashed var(--line);
+  }
+  .case-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  @media (max-width:760px){.case-grid{grid-template-columns:1fr;}}
+  .case-file{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:22px; position:relative; padding-left:26px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .case-file::before{
+    content:''; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:4px;
+    background:var(--teal-soft);
+  }
+  .case-file.side::before{background:var(--amber-soft);}
+  .case-file:hover{transform:translateY(-3px); box-shadow:0 20px 40px -28px rgba(18,63,53,.4);}
+  .case-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;}
+  .case-name{font-family:var(--serif); font-weight:700; font-size:15.5px;}
+  .case-tag{font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:5px;}
+  .case-tag.qa{color:var(--teal); background:var(--teal-soft);}
+  .case-tag.web{color:var(--amber); background:var(--amber-soft);}
+  .case-desc{color:var(--ink-soft); font-size:13.5px; margin-bottom:10px;}
+  .case-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .mini-tag{font-size:10.5px; color:var(--ink-soft); background:var(--bg-alt); border:1px solid var(--line); border-radius:5px; padding:3px 8px;}
+
+  /* ---------- showcase filters ---------- */
+  .filter-bar{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;}
+  .filter-btn{
+    font-size:13px; font-weight:600; color:var(--ink-soft);
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:20px;
+    padding:9px 16px; cursor:pointer; transition:background .15s, color .15s, border-color .15s;
+  }
+  .filter-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .filter-btn.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .case-file[data-cat]{display:none;}
+  .case-file[data-cat].show{display:flex; flex-direction:column;}
+  .gh-link{
+    display:inline-flex; align-items:center; gap:7px; margin-top:12px;
+    font-size:12px; font-weight:600; color:var(--ink);
+    background:var(--bg-alt); border:1px solid var(--line-strong); border-radius:7px;
+    padding:7px 12px; width:fit-content;
+  }
+  .gh-link:hover{background:var(--ink); color:#fff; text-decoration:none; border-color:var(--ink);}
+
+  /* ---------- skill panel ---------- */
+  .panel-grid{display:flex; flex-direction:column; gap:24px;}
+  .panel-row{display:grid; grid-template-columns:170px 1fr; gap:20px; align-items:start;}
+  @media (max-width:640px){.panel-row{grid-template-columns:1fr;}}
+  .panel-cat{font-family:var(--serif); font-weight:600; font-style:italic; color:var(--teal-dark); font-size:15px; padding-top:8px;}
+  .pills{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{font-size:13px; padding:7px 13px; border-radius:20px; background:var(--panel); border:1px solid var(--line); color:var(--ink);}
+  .pill.core{background:var(--teal); border-color:var(--teal); color:#fff; font-weight:600;}
+
+  /* ---------- credentials (education) ---------- */
+  .cred-list{display:flex; flex-direction:column;}
+  .cred-item{display:grid; grid-template-columns:80px 1fr auto; gap:18px; align-items:baseline; padding:16px 0; border-bottom:1px dashed var(--line);}
+  .cred-item:last-child{border-bottom:none;}
+  .cred-year{font-family:var(--serif); font-style:italic; color:var(--ink-faint); font-size:14px;}
+  .cred-name{font-weight:600; font-size:14.5px;}
+  .cred-school{color:var(--ink-soft); font-size:13px;}
+  .cred-score{font-size:12.5px; font-weight:700; color:var(--teal);}
+
+  /* ---------- footer ---------- */
+  footer{padding:76px 0 50px; background:var(--teal-dark); color:#EAF3F0;}
+  footer .eyebrow{color:#9FCBBE;}
+  footer .eyebrow::before{background:#9FCBBE;}
+  .contact-title{font-family:var(--serif); font-weight:700; font-size:30px; margin:14px 0 10px;}
+  .contact-sub{color:#B8D6CC; font-size:14.5px; max-width:480px; margin-bottom:30px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:14px;}
+  .clink{
+    font-size:13.5px; font-weight:600; padding:12px 20px; border-radius:8px;
+    border:1px solid rgba(255,255,255,.25); color:#EAF3F0;
+  }
+  .clink.primary{background:var(--amber); border-color:var(--amber); color:#2A2004;}
+  .clink:hover{border-color:#EAF3F0; color:#fff;}
+  .clink.primary:hover{background:#CBA435; color:#2A2004;}
+  .fine{margin-top:44px; font-size:11.5px; color:#7FA79A; border-top:1px solid rgba(255,255,255,.12); padding-top:20px;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  .btn-resume{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:600; color:#fff;
+    background:var(--teal); border:1px solid var(--teal); border-radius:8px;
+    padding:10px 16px;
+  }
+  .btn-resume:hover{background:var(--teal-dark); border-color:var(--teal-dark); text-decoration:none;}
+  .btn-resume.ghost{background:transparent; color:var(--teal); padding:9px 15px;}
+  .btn-resume.ghost:hover{background:var(--teal-soft); color:var(--teal-dark);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .sticker{animation:none;}
+    .status-pill .blip{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">Anandha Raj <span>·QA</span></div>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a class="btn-resume" href="./Anandha_Raj_Resume_pdf.pdf" download style="padding:8px 14px; font-size:12.5px;">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 1a1 1 0 0 1 1 1v6.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L7 8.59V2a1 1 0 0 1 1-1zM2 13a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1z"/></svg>
+        Resume
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="about">
+    <div class="sticker s1" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="52" height="52"><circle cx="24" cy="24" r="23" fill="#FBF3DC" stroke="#E9D8A6" stroke-width="1.5"/><g transform="translate(24,25)"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#1F6F5C"/><circle cx="0" cy="-13" r="4" fill="#1F6F5C"/><line x1="-9" y1="-4" x2="-16" y2="-9" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="-4" x2="16" y2="-9" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="-9" y1="4" x2="-16" y2="4" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="4" x2="16" y2="4" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="-9" y1="10" x2="-14" y2="16" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="10" x2="14" y2="16" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><circle cx="-3" cy="-14" r="1.4" fill="#fff"/><circle cx="3" cy="-14" r="1.4" fill="#fff"/></g></svg>
+    </div>
+    <div class="sticker s2" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="23" fill="#E3F0EC" stroke="#BFDDD3" stroke-width="1.5"/><circle cx="20" cy="20" r="8" fill="none" stroke="#1F6F5C" stroke-width="3"/><line x1="26" y1="26" x2="33" y2="33" stroke="#1F6F5C" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="sticker s3" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="23" fill="#FBF3DC" stroke="#E9D8A6" stroke-width="1.5"/><path d="M24 10 L36 15 V23 C36 31 30.5 36 24 38 C17.5 36 12 31 12 23 V15 Z" fill="#B8912A"/><path d="M18 24 L22.5 28.5 L30 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sticker s4" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="56" height="56"><circle cx="24" cy="24" r="23" fill="#E3F0EC" stroke="#BFDDD3" stroke-width="1.5"/><rect x="14" y="12" width="20" height="26" rx="2" fill="#fff" stroke="#1F6F5C" stroke-width="2"/><rect x="19" y="9" width="10" height="6" rx="1.5" fill="#1F6F5C"/><line x1="18" y1="21" x2="26" y2="21" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="26" x2="30" y2="26" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="31" x2="24" y2="31" stroke="#1F6F5C" stroke-width="2" stroke-linecap="round"/><path d="M17 21 L18.4 22.4 L21 19.5" fill="none" stroke="#B8912A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="rail hero-grid">
+      <div>
+        <div class="eyebrow reveal">Quality Assurance · Software Testing</div>
+        <h1 class="hero-name reveal">Anandha Raj</h1>
+        <div class="hero-role reveal">Software Test Engineer</div>
+        <p class="hero-sub reveal">4+ years of manual, functional, regression and API testing across healthcare technology, e-commerce and enterprise systems — currently building automation skills in Playwright and TypeScript.</p>
+        <div class="hero-meta reveal">
+          <span><svg class="meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Coimbatore, India</span>
+          <a href="tel:+916379621023"><svg class="meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 63796 21023</a>
+          <a href="mailto:anandharaj6969@gmail.com"><svg class="meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>anandharaj6969@gmail.com</a>
+          <a href="https://linkedin.com/in/anandqa" target="_blank" rel="noopener"><svg class="meta-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>/in/anandqa</a>
+        </div>
+        <div class="reveal" style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn-resume" href="./Anandha_Raj_Resume_pdf.pdf" download>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 1a1 1 0 0 1 1 1v6.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L7 8.59V2a1 1 0 0 1 1-1zM2 13a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1z"/></svg>
+            Download Resume
+          </a>
+          <a class="btn-resume ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="stats-card reveal">
+        <div class="stats-head">
+          <span class="label">Quick stats</span>
+          <span class="status-pill"><span class="blip"></span>Open to work</span>
+        </div>
+        <div class="checklist" id="heroChecklist">
+          <div class="cl-item"><span class="cl-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cl-text">Test cases designed</span></div>
+          <div class="cl-item"><span class="cl-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cl-text">Bugs logged &amp; tracked</span></div>
+          <div class="cl-item"><span class="cl-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cl-text">Regression verified</span></div>
+          <div class="cl-item"><span class="cl-box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cl-text">Release signed off</span></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="n">4+ yrs</div><div class="l">Testing experience</div></div>
+          <div class="stat-box"><div class="n">3</div><div class="l">Domains covered</div></div>
+          <div class="stat-box"><div class="n">2</div><div class="l">Companies</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rail">
+      <div class="eyebrow reveal">About</div>
+      <h2 class="section-title reveal">Professional summary</h2>
+      <p class="section-desc reveal" style="font-size:15px; max-width:720px;">
+        Detail-oriented Software Test Engineer with 4+ years of experience in manual testing, functional testing, API testing, and quality assurance across healthcare technology, e-commerce, and enterprise domains. Strong background in requirement analysis, test case design, defect management, and Agile delivery. Currently expanding expertise in web automation (Playwright/TypeScript) and performance testing.
+      </p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="rail">
+      <div class="eyebrow reveal">Experience</div>
+      <h2 class="section-title reveal">Where I've worked</h2>
+      <p class="section-desc reveal">A look at my roles and what I tested day to day.</p>
+
+      <div class="chart-entry reveal">
+        <div class="entry-top">
+          <div><div class="entry-role">Manual Test Engineer</div>
+            <a class="entry-co-link" href="http://www.corrohealth.com/" target="_blank" rel="noopener">
+              <img class="co-logo" src="https://lh7-us.googleusercontent.com/6xtlqgfYSqDJqOldyStyxwyUQJ0V8Tle5NtP6fozmton6AOKO3HmJgEWN-iWKDwZ3Wm5W4NUn84wrGcYWlAiZ9nik3-Bz9rEwmqEa2B4eSq6kdWfRYB_IiugvdCbY2rfWtNcmXgnEPKgHb3zE8rOxtM" alt="CorroHealth Infotech Private Limited logo" loading="lazy">
+              CorroHealth Infotech Private Limited <span class="ext">↗</span>
+            </a>
+          </div>
+          <div class="entry-time">Sep 2025 — Present</div>
+        </div>
+        <div class="entry-notes" id="job1notes">
+          <div class="note">Functional testing on applications used by medical coders — chart filling, QA audit, and learning management applications.</div>
+          <div class="note">Chart filling application — form submissions, data entry flows, field validations, save/submit functionality.</div>
+          <div class="note">QA audit application — audit assignment workflows, result submission, reviewer feedback, status tracking.</div>
+          <div class="note hidden">Learning management application — course access, module navigation, assessment submissions, role-based access.</div>
+          <div class="note hidden">Requirement and user story analysis to design test cases covering positive, negative, and edge cases.</div>
+          <div class="note hidden">Regression testing after each sprint release to protect existing functionality.</div>
+          <div class="note hidden">Database validation using SQL queries to verify data integrity across modules.</div>
+          <div class="note hidden">Performance testing to evaluate application responsiveness under concurrent load.</div>
+          <div class="note hidden">Defect logging and tracking in JIRA with reproduction steps and severity/priority.</div>
+          <div class="note hidden">Agile Scrum collaboration with developers and business analysts on requirements and fixes.</div>
+        </div>
+        <button class="toggle-btn" data-target="job1notes">Show more ▾</button>
+      </div>
+
+      <div class="chart-entry reveal">
+        <div class="entry-top">
+          <div><div class="entry-role">Software Test Engineer</div>
+            <a class="entry-co-link" href="https://brightuitechnologies.com/" target="_blank" rel="noopener">
+              <img class="co-logo" src="https://media.licdn.com/dms/image/v2/C510BAQGawM275EzysA/company-logo_200_200/company-logo_200_200/0/1631417028027/brightui_technologies_logo?e=2147483647&v=beta&t=o7HlRZ8ZWPE2bFWvqLGJAQko-go9rbE194i2Fc24Sqw" alt="BrightUI Technologies logo" loading="lazy">
+              BrightUI Technologies <span class="ext">↗</span>
+            </a>
+          </div>
+          <div class="entry-time">Mar 2022 — Feb 2025</div>
+        </div>
+        <div class="entry-notes" id="job2notes">
+          <div class="note">Functional, regression, integration, smoke, and end-to-end testing across web and mobile applications.</div>
+          <div class="note">Detailed test cases and test plans from business requirements, user stories, and acceptance criteria.</div>
+          <div class="note">API testing with Postman — request/response payloads, authentication flows, status codes, error handling.</div>
+          <div class="note hidden">Database validation with MySQL — data integrity, stored procedures, backend data flows.</div>
+          <div class="note hidden">Black-box techniques — equivalence partitioning, boundary value analysis, decision tables.</div>
+          <div class="note hidden">Cross-browser and cross-device testing on LambdaTest for consistent UI/UX.</div>
+          <div class="note hidden">Test environment setup and DevOps coordination for builds and readiness.</div>
+          <div class="note hidden">Defect documentation and tracking in JIRA; verification on re-test.</div>
+          <div class="note hidden">Automated regression scripts with Selenium WebDriver, Java, and TestNG.</div>
+          <div class="note hidden">Keyword-driven test cases in Katalon Studio, cutting manual regression time.</div>
+          <div class="note hidden">Test summary reports, defect metrics, and coverage matrices for stakeholders.</div>
+          <div class="note hidden">Sprint planning, daily standups, and retrospectives with the development team.</div>
+        </div>
+        <button class="toggle-btn" data-target="job2notes">Show more ▾</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="rail">
+      <div class="eyebrow reveal">Projects</div>
+      <h2 class="section-title reveal">Worked projects</h2>
+      <p class="section-desc reveal">The applications I've tested, grouped by company.</p>
+
+      <div class="divider-note">BrightUI Technologies</div>
+      <div class="case-grid">
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">Track Asset</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Asset management application for railroad and railcar operations.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">API</span><span class="mini-tag">Compatibility</span></div>
+        </div>
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">Track Hours of Service</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Rail employee hours management application.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">API</span><span class="mini-tag">Compatibility</span></div>
+        </div>
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">Track Inventory</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Rail inventory management application.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span></div>
+        </div>
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">Track Workers</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Rail employee management application.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">Compatibility</span></div>
+        </div>
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">E-commerce Mobile App</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Shopping flows tested end to end across mobile platforms.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">API</span><span class="mini-tag">Compatibility</span></div>
+        </div>
+      </div>
+
+      <div class="divider-note">CorroHealth Infotech Private Limited</div>
+      <div class="case-grid">
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">VFS</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Confirms all diagnosis and procedure codes are fully assigned, marking the record ready for billing submission.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span></div>
+        </div>
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">CorroQA</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Chart auditing application — formal review of finalized medical records to check documentation against billed codes, coding accuracy, legal signatures, and medical necessity, helping prevent compliance issues and claim denials.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span></div>
+        </div>
+        <div class="case-file reveal">
+          <div class="case-top"><span class="case-name">LMS — Learning Management System</span><span class="case-tag qa">QA</span></div>
+          <p class="case-desc">Course access, module navigation, and assessment submissions for coder training.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">API</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="showcase">
+    <div class="rail">
+      <div class="eyebrow reveal">Project showcase</div>
+      <h2 class="section-title reveal">Testing showcase, by type</h2>
+      <p class="section-desc reveal">Work filtered by the kind of testing it involved — with source where it's public on GitHub.</p>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="manual">Manual Testing</button>
+        <button class="filter-btn" data-filter="api">API Testing</button>
+        <button class="filter-btn" data-filter="database">Database Testing</button>
+        <button class="filter-btn" data-filter="performance">Performance Testing</button>
+        <button class="filter-btn" data-filter="automation">Automation Testing</button>
+        <button class="filter-btn" data-filter="mobile">Mobile App Testing</button>
+      </div>
+
+      <div class="case-grid" id="showcaseGrid">
+        <div class="case-file reveal" data-cat="manual api database mobile">
+          <div class="case-top"><span class="case-name">Track Asset, Track HOS &amp; Track Workers</span><span class="case-tag qa">Multi-type</span></div>
+          <p class="case-desc">End-to-end testing of rail asset, hours-of-service, and workforce management applications — functional and regression coverage, API endpoint checks, database validation with SQL, and cross-device compatibility.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">API Testing</span><span class="mini-tag">Database Testing</span><span class="mini-tag">Compatibility</span></div>
+        </div>
+
+        <div class="case-file reveal" data-cat="manual">
+          <div class="case-top"><span class="case-name">VFS &amp; CorroQA</span><span class="case-tag qa">Manual</span></div>
+          <p class="case-desc">Coding validation for billing readiness (VFS) and chart auditing for documentation accuracy, legal signatures, and medical necessity (CorroQA).</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">JIRA</span></div>
+        </div>
+
+        <div class="case-file reveal" data-cat="api performance">
+          <div class="case-top"><span class="case-name">LMS — Learning Management System</span><span class="case-tag qa">API &amp; Performance</span></div>
+          <p class="case-desc">API-level checks covering course access, enrolment, and assessment submission endpoints, plus performance testing with JMeter to evaluate response times under concurrent user load.</p>
+          <div class="case-tags"><span class="mini-tag">API Testing</span><span class="mini-tag">REST API</span><span class="mini-tag">JMeter</span><span class="mini-tag">Performance Testing</span></div>
+        </div>
+
+        <div class="case-file reveal" data-cat="automation">
+          <div class="case-top"><span class="case-name">Selenium Regression Suite</span><span class="case-tag web">Automation</span></div>
+          <p class="case-desc">Automated regression scripts built with Selenium WebDriver, Java, and TestNG to cover repeat-tested flows sprint over sprint.</p>
+          <div class="case-tags"><span class="mini-tag">Selenium</span><span class="mini-tag">Java</span><span class="mini-tag">TestNG</span></div>
+          <a class="gh-link" href="https://github.com/anandqa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <div class="case-file reveal" data-cat="automation">
+          <div class="case-top"><span class="case-name">Katalon Keyword-Driven Tests</span><span class="case-tag web">Automation</span></div>
+          <p class="case-desc">Keyword-driven test cases in Katalon Studio built to reduce manual regression execution time across releases.</p>
+          <div class="case-tags"><span class="mini-tag">Katalon Studio</span><span class="mini-tag">Regression</span></div>
+        </div>
+        <div class="case-file reveal" data-cat="automation">
+          <div class="case-top"><span class="case-name">Playwright + TypeScript (learning track)</span><span class="case-tag web">Automation</span></div>
+          <p class="case-desc">Personal upskilling project building a web automation framework from scratch — page objects, fixtures, and CI-ready test runs.</p>
+          <div class="case-tags"><span class="mini-tag">Playwright</span><span class="mini-tag">TypeScript</span></div>
+          <a class="gh-link" href="https://github.com/anandqa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="case-file reveal" data-cat="mobile">
+          <div class="case-top"><span class="case-name">E-commerce Mobile App — iOS &amp; Android</span><span class="case-tag qa">Mobile</span></div>
+          <p class="case-desc">Cross-device regression on iOS and Android covering search, cart, checkout, and order tracking flows.</p>
+          <div class="case-tags"><span class="mini-tag">Functional</span><span class="mini-tag">Regression</span><span class="mini-tag">API</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="rail">
+      <div class="eyebrow reveal">Skills</div>
+      <h2 class="section-title reveal">What I work with</h2>
+      <p class="section-desc reveal">Core strengths highlighted; supporting tools alongside them.</p>
+
+      <div class="panel-grid">
+        <div class="panel-row reveal">
+          <div class="panel-cat">Testing types</div>
+          <div class="pills">
+            <span class="pill core">Manual Testing</span>
+            <span class="pill core">Functional Testing</span>
+            <span class="pill">Regression Testing</span>
+            <span class="pill">End-to-End Testing</span>
+            <span class="pill">Smoke Testing</span>
+            <span class="pill">Black Box Testing</span>
+            <span class="pill">Performance Testing (JMeter)</span>
+          </div>
+        </div>
+        <div class="panel-row reveal">
+          <div class="panel-cat">API &amp; database</div>
+          <div class="pills">
+            <span class="pill core">Postman</span>
+            <span class="pill core">REST API Testing</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">Database Validation</span>
+          </div>
+        </div>
+        <div class="panel-row reveal">
+          <div class="panel-cat">Tools</div>
+          <div class="pills">
+            <span class="pill">JIRA</span><span class="pill">LambdaTest</span><span class="pill">JMeter</span>
+            <span class="pill">GitHub</span><span class="pill">Jenkins</span><span class="pill">OWASP ZAP (Security Testing)</span>
+            <span class="pill">Google Workspace</span><span class="pill">Microsoft Workspace</span>
+            <span class="pill">AI for Analysis &amp; Smart Work</span>
+          </div>
+        </div>
+        <div class="panel-row reveal">
+          <div class="panel-cat">Automation <span style="font-style:normal; font-size:11px; color:var(--ink-faint);">(growing)</span></div>
+          <div class="pills">
+            <span class="pill core">Playwright</span><span class="pill core">TypeScript</span>
+            <span class="pill">Java</span><span class="pill">Selenium</span><span class="pill">Katalon Studio</span>
+          </div>
+        </div>
+        <div class="panel-row reveal">
+          <div class="panel-cat">Domain</div>
+          <div class="pills">
+            <span class="pill">Healthcare (RCM, HIM, Coding Audit)</span><span class="pill">E-commerce</span>
+            <span class="pill">Asset Management</span><span class="pill">Payroll Systems</span>
+          </div>
+        </div>
+        <div class="panel-row reveal">
+          <div class="panel-cat">Methodology</div>
+          <div class="pills">
+            <span class="pill">Agile Scrum</span><span class="pill">Test Case Design</span>
+            <span class="pill">Defect Lifecycle</span><span class="pill">Test Reporting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="rail">
+      <div class="eyebrow reveal">Background</div>
+      <h2 class="section-title reveal">Education</h2>
+      <div class="cred-list reveal">
+        <div class="cred-item">
+          <div class="cred-year">2020</div>
+          <div><div class="cred-name">BCA — Computer Applications</div><div class="cred-school">Alagappa University</div></div>
+          <div class="cred-score">7.5 / 10</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-year">2017</div>
+          <div><div class="cred-name">Class XII</div><div class="cred-school">Tamil Nadu State Board</div></div>
+          <div class="cred-score">70%</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-year">2015</div>
+          <div><div class="cred-name">Class X</div><div class="cred-school">Tamil Nadu State Board</div></div>
+          <div class="cred-score">80%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="rail">
+    <div class="eyebrow reveal">Contact</div>
+    <h2 class="contact-title reveal">Get in touch</h2>
+    <p class="contact-sub reveal">Open to Software Test Engineer / QA Automation roles — reach out any time.</p>
+    <div class="contact-links reveal">
+      <a class="clink primary" href="mailto:anandharaj6969@gmail.com">Email me</a>
+      <a class="clink" href="tel:+916379621023">Call</a>
+      <a class="clink" href="https://linkedin.com/in/anandqa" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="clink" href="./Anandha_Raj_Resume_pdf.pdf" download>Download Resume</a>
+    </div>
+    <p class="fine">Anandha Raj · Coimbatore, India · Portfolio last updated 2026</p>
+  </div>
+</footer>
+
+<script>
+  // hero checklist tick animation
+  const clItems = document.querySelectorAll('#heroChecklist .cl-item');
+  let clIndex = 0;
+  function tickChecklist(){
+    clItems.forEach((item, i) => item.classList.toggle('checked', i < clIndex));
+    clIndex++;
+    if(clIndex > clItems.length + 1){ clIndex = 0; }
+  }
+  tickChecklist();
+  setInterval(tickChecklist, 900);
+
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', () => siteNav.classList.toggle('open'));
+  siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => siteNav.classList.remove('open')));
+
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    const container = document.getElementById(btn.dataset.target);
+    btn.addEventListener('click', () => {
+      const hiddenNotes = container.querySelectorAll('.note.hidden');
+      const isExpanding = hiddenNotes.length > 0;
+      hiddenNotes.forEach(n => n.classList.remove('hidden'));
+      if(isExpanding){
+        btn.textContent = 'Show less ▴';
+      } else {
+        container.querySelectorAll('.note').forEach((n,i) => { if(i >= 3) n.classList.add('hidden'); });
+        btn.textContent = 'Show more ▾';
+      }
+    });
+  });
+
+  // showcase filtering
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const showcaseCards = document.querySelectorAll('#showcaseGrid .case-file');
+  function applyFilter(filter){
+    showcaseCards.forEach(card => {
+      const cats = card.dataset.cat.split(' ');
+      const match = filter === 'all' || cats.includes(filter);
+      card.classList.toggle('show', match);
+    });
+  }
+  applyFilter('all');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
